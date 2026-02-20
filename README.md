@@ -1,19 +1,16 @@
-# Tracer Template
+# Tracer Template (TanStack Edition)
 
-A minimal, ready-to-go sandbox for testing new libraries, features, and spikes without polluting an existing project. 
+This template is built on top of the base Vite/Tailwind setup and comes pre-wired with the core TanStack ecosystem.
 
-**Includes:** Vite, React, TypeScript, Tailwind CSS, and shadcn/ui.
+**Pre-installed & Configured:**
+* `@tanstack/react-query`
+* `@tanstack/react-router` (with file-based routing initialized)
 
-## How to use this template
-
-Do **not** clone this repository directly. Use `degit` to scaffold a fresh project without the Git history.
-
+## Scaffold this branch:
 ```bash
-# 1. Scaffold the project (replace 'new-project-name' with your project name)
-npx degit boradogan/vite-tailwind-base new-project-name
-
+npx degit boradogan/vite-tailwind-base#with-tanstack my-tanstack-spike
 # 2. Enter the directory
-cd new-project-name
+cd my-tanstack-spike
 
 # 3. Install dependencies and start the dev server
 pnpm install
