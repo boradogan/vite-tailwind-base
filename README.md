@@ -1,73 +1,35 @@
-# React + TypeScript + Vite
+# Tracer Template
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A minimal, ready-to-go sandbox for testing new libraries, features, and spikes without polluting an existing project. 
 
-Currently, two official plugins are available:
+**Includes:** Vite, React, TypeScript, Tailwind CSS, and shadcn/ui.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## How to use this template
 
-## React Compiler
+Do **not** clone this repository directly. Use `degit` to scaffold a fresh project without the Git history.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+# 1. Scaffold the project (replace 'new-project-name' with your project name)
+npx degit boradogan/vite-tailwind-base new-project-name
 
-## Expanding the ESLint configuration
+# 2. Enter the directory
+cd new-project-name
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+# 3. Install dependencies and start the dev server
+pnpm install
+pnpm run dev
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 💡 FAQ & Troubleshooting
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+**"Command not found: npx"**
+`npx` comes bundled with Node.js. If your terminal doesn't recognize it, you need to install or update Node.js. We recommend downloading the latest LTS version from [nodejs.org](https://nodejs.org/) or using a version manager like `nvm` or `brew`.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+**"Command not found: pnpm"**
+We use `pnpm` for this template to keep installations fast and save disk space.
+If you don't already have it, you can install it via
+```bash
+npm install -g pnpm
 ```
+
