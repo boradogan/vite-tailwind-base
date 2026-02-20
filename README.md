@@ -20,7 +20,10 @@ pnpm install
 pnpm run dev
 
 ```
-
+To scaffold the **TanStack** version ([view branch code](https://github.com/boradogan/vite-tailwind-base/tree/with-tanstack)), add the `#with-tanstack` suffix:
+```bash
+npx degit boradogan/vite-tailwind-base#with-tanstack new-project-name
+```
 ## 💡 FAQ & Troubleshooting
 
 **"Command not found: npx"**
